@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-nada-software-dev.vercel.app/sitemap.xml
