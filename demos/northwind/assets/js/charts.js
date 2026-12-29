@@ -13,7 +13,7 @@ const Charts = (function () {
 
   function area(el, points, opts = {}) {
     clear(el);
-    const W = 640, H = opts.height || 220, P = { t: 16, r: 12, b: 26, l: 46 };
+    const W = 640, H = opts.height || 220, P = { t: 16, r: 24, b: 26, l: 58 };
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label':'Synthetic revenue over time' });
     const max = Math.max(...points.map(p => p.value), 1);
     const iw = W - P.l - P.r, ih = H - P.t - P.b;
@@ -51,7 +51,7 @@ const Charts = (function () {
 
   function bars(el, items, opts = {}) {
     clear(el);
-    const W = 640, H = opts.height || 220, P = { t: 16, r: 12, b: 40, l: 46 };
+    const W = 640, H = opts.height || 220, P = { t: 16, r: 24, b: 40, l: 58 };
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' });
     const max = Math.max(...items.map(i => i.value), 1);
     const iw = W - P.l - P.r, ih = H - P.t - P.b;
