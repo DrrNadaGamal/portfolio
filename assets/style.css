@@ -74,3 +74,10 @@ img{display:block;max-width:100%;height:auto}.image-hero{height:475px;background
 @media(max-width:350px){.process-steps{grid-template-columns:1fr}.hero h1{font-size:43px}}
 .case-evidence-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin:25px 0 40px}.case-evidence-actions>a{font-size:12px;min-height:44px;display:inline-flex;align-items:center}.case-evidence-actions>a:not(.button){color:var(--blue)}
 .work-more{margin:44px 0 0;text-align:center}.header nav a.current{color:var(--blue)}
+
+/* WordPress site recordings, kept so a dead demo link still shows the build. */
+.case-recording{margin-block:45px}.case-recording h2{margin-top:0}.case-recording>p{font-size:12px;line-height:1.8;max-width:700px;color:var(--muted)}
+.case-recording video{width:100%;height:auto;display:block;border:1px solid var(--line);background:#111;box-shadow:0 10px 24px #20231f10}
+.case-recording figcaption{font-size:14px;line-height:1.6;color:var(--muted);padding-top:11px}
+.card-actions .demo-offline{flex-basis:100%;font-size:12px;line-height:1.5;color:var(--muted)}
+@media(max-width:700px){.case-recording{margin-block:32px}.case-recording>p{font-size:12px}}

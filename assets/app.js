@@ -37,3 +37,30 @@ if (briefForm) {
     document.getElementById('brief-status').textContent = 'Your brief download is ready. No message was sent. Share it with Nada using the email link.';
   });
 }
+
+// If a demo site stops answering, point the card at its recording instead.
+(() => {
+  const links = document.querySelectorAll('a[data-demo][data-recording]');
+  if (!links.length || typeof fetch !== 'function') return;
+  links.forEach((link) => {
+    const demo = link.dataset.demo;
+    const recording = link.dataset.recording;
+    if (!demo || !recording) return;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
+    fetch(demo, {mode: 'no-cors', cache: 'no-store', signal: controller ? controller.signal : undefined})
+      .then(() => { if (timer) clearTimeout(timer); })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        link.href = recording;
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+        link.textContent = 'Watch the recording \u2197';
+        link.classList.add('is-recording');
+        const note = document.createElement('span');
+        note.className = 'demo-offline';
+        note.textContent = 'The live demo is not answering, so this card opens the recording instead.';
+        link.parentNode.append(note);
+      });
+  });
+})();
